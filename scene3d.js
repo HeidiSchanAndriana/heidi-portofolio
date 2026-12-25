@@ -27,7 +27,9 @@ export function createRoboticsWorld(canvas, { onPhotoClick, audio } = {}) {
   scene.background = baseBg.clone();
   scene.fog = new THREE.FogExp2(0x04060a, 0.011);
 
-  const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 420);
+  const isPortrait = () => window.innerWidth / window.innerHeight < 0.85;
+  const getBaseFov = () => (isPortrait() ? 58 : 44);
+  const camera = new THREE.PerspectiveCamera(getBaseFov(), window.innerWidth / window.innerHeight, 0.1, 420);
 
   // --- High-Contrast Aerospace Materials ---
   const matPearlWhite = new THREE.MeshStandardMaterial({ color: 0xedf4fb, roughness: 0.2, metalness: 0.28 });
@@ -407,26 +409,69 @@ export function createRoboticsWorld(canvas, { onPhotoClick, audio } = {}) {
   }
 
   // =========================================================================
-  // 8 STATIONS (Hero + 7 Distinct Planets spread across Deep Space!)
+  // 8 STATIONS (Desktop side-by-side + Mobile Portrait top-3D / bottom-text!)
   // =========================================================================
   const stations = [
     // 0: Hero Robotics Base
-    { pos: new THREE.Vector3(0, 0, 0), cam: new THREE.Vector3(0, 1.35, 11.4), look: new THREE.Vector3(0, 0.85, -3.5), tint: 0x04060a },
-    // 1: Planet Aero-Prime (SAFMC 2025 — text right, city plaza & glove left!)
-    { pos: new THREE.Vector3(-14, 0, -96), cam: new THREE.Vector3(-10.2, 1.55, -83.4), look: new THREE.Vector3(-12.2, 0.45, -96), tint: 0x040a15 },
-    // 2: Planet Stratos-IX (KRTI 2024 — text left, city plaza & VTOL right!)
-    { pos: new THREE.Vector3(24, 4, -166), cam: new THREE.Vector3(20.6, 5.65, -153.4), look: new THREE.Vector3(23.2, 4.45, -166), tint: 0x09080f },
-    // 3: Planet Oceanus-100 (Deep Under ROV — text right, subsea city & ROV left!)
-    { pos: new THREE.Vector3(-22, -2, -236), cam: new THREE.Vector3(-18.2, -0.35, -223.4), look: new THREE.Vector3(-20.2, -1.55, -236), tint: 0x030c15 },
-    // 4: Planet Nexus-Core (Experience — text left, citadel core right!)
-    { pos: new THREE.Vector3(22, 5, -306), cam: new THREE.Vector3(18.8, 6.7, -293.8), look: new THREE.Vector3(21.4, 5.5, -306), tint: 0x060814 },
-    // 5: Planet Aurelia (Awards — text right, triumph carousel left!)
-    { pos: new THREE.Vector3(-20, 1, -376), cam: new THREE.Vector3(-16.0, 2.75, -363.0), look: new THREE.Vector3(-18.2, 1.55, -376), tint: 0x0a090d },
-    // 6: Planet Synth-Lab (Skills — text left, synth foundry right!)
-    { pos: new THREE.Vector3(20, 4, -446), cam: new THREE.Vector3(16.8, 5.7, -433.8), look: new THREE.Vector3(19.4, 4.5, -446), tint: 0x040b12 },
-    // 7: Planet Omega (Contact — centered!)
-    { pos: new THREE.Vector3(0, 2, -514), cam: new THREE.Vector3(0, 3.85, -501.4), look: new THREE.Vector3(0, 2.75, -514), tint: 0x04060d }
+    {
+      pos: new THREE.Vector3(0, 0, 0),
+      cam: new THREE.Vector3(0, 1.35, 11.4), look: new THREE.Vector3(0, 0.85, -3.5),
+      mCam: new THREE.Vector3(0, 1.4, 21.2), mLook: new THREE.Vector3(0, -1.0, -3.5),
+      tint: 0x04060a
+    },
+    // 1: Planet Aero-Prime (SAFMC 2025)
+    {
+      pos: new THREE.Vector3(-14, 0, -96),
+      cam: new THREE.Vector3(-10.2, 1.55, -83.4), look: new THREE.Vector3(-12.2, 0.45, -96),
+      mCam: new THREE.Vector3(-15.0, 2.1, -82.0), mLook: new THREE.Vector3(-15.1, -1.65, -96),
+      tint: 0x040a15
+    },
+    // 2: Planet Stratos-IX (KRTI 2024)
+    {
+      pos: new THREE.Vector3(24, 4, -166),
+      cam: new THREE.Vector3(20.6, 5.65, -153.4), look: new THREE.Vector3(23.2, 4.45, -166),
+      mCam: new THREE.Vector3(25.1, 6.1, -151.6), mLook: new THREE.Vector3(25.1, 2.35, -166),
+      tint: 0x09080f
+    },
+    // 3: Planet Oceanus-100 (Deep Under ROV)
+    {
+      pos: new THREE.Vector3(-22, -2, -236),
+      cam: new THREE.Vector3(-18.2, -0.35, -223.4), look: new THREE.Vector3(-20.2, -1.55, -236),
+      mCam: new THREE.Vector3(-23.0, 0.1, -222.2), mLook: new THREE.Vector3(-23.1, -3.7, -236),
+      tint: 0x030c15
+    },
+    // 4: Planet Nexus-Core (Experience)
+    {
+      pos: new THREE.Vector3(22, 5, -306),
+      cam: new THREE.Vector3(18.8, 6.7, -293.8), look: new THREE.Vector3(21.4, 5.5, -306),
+      mCam: new THREE.Vector3(23.1, 7.2, -292.2), mLook: new THREE.Vector3(23.1, 3.2, -306),
+      tint: 0x060814
+    },
+    // 5: Planet Aurelia (Awards)
+    {
+      pos: new THREE.Vector3(-20, 1, -376),
+      cam: new THREE.Vector3(-16.0, 2.75, -363.0), look: new THREE.Vector3(-18.2, 1.55, -376),
+      mCam: new THREE.Vector3(-21.1, 3.1, -361.4), mLook: new THREE.Vector3(-21.1, -0.8, -376),
+      tint: 0x0a090d
+    },
+    // 6: Planet Synth-Lab (Skills)
+    {
+      pos: new THREE.Vector3(20, 4, -446),
+      cam: new THREE.Vector3(16.8, 5.7, -433.8), look: new THREE.Vector3(19.4, 4.5, -446),
+      mCam: new THREE.Vector3(21.1, 6.2, -432.2), mLook: new THREE.Vector3(21.1, 2.3, -446),
+      tint: 0x040b12
+    },
+    // 7: Planet Omega (Contact)
+    {
+      pos: new THREE.Vector3(0, 2, -514),
+      cam: new THREE.Vector3(0, 3.85, -501.4), look: new THREE.Vector3(0, 2.75, -514),
+      mCam: new THREE.Vector3(0, 4.3, -499.0), mLook: new THREE.Vector3(0, 0.8, -514),
+      tint: 0x04060d
+    }
   ];
+
+  const getStationCam = (st) => (isPortrait() ? st.mCam : st.cam);
+  const getStationLook = (st) => (isPortrait() ? st.mLook : st.look);
 
   // =========================================================================
   // HERO STAGE (Station 0)
@@ -959,6 +1004,8 @@ export function createRoboticsWorld(canvas, { onPhotoClick, audio } = {}) {
   }, { passive: true });
 
   canvas.addEventListener('pointerdown', (e) => {
+    // On touch devices, let vertical thumb swipes scroll naturally without fighting drag-rotate
+    if (e.pointerType === 'touch') return;
     isDragging = true;
     dragMoved = false;
     lastPointerX = e.clientX;
@@ -996,8 +1043,8 @@ export function createRoboticsWorld(canvas, { onPhotoClick, audio } = {}) {
   // ANIMATION LOOP (Rocket City Liftoff -> Interplanetary Cruise -> City Entry!)
   // =========================================================================
   const clock = new THREE.Clock();
-  const currentCam = stations[0].cam.clone();
-  const currentLook = stations[0].look.clone();
+  const currentCam = getStationCam(stations[0]).clone();
+  const currentLook = getStationLook(stations[0]).clone();
   const targetCam = new THREE.Vector3();
   const targetLook = new THREE.Vector3();
   const tmpColor = new THREE.Color();
@@ -1008,7 +1055,7 @@ export function createRoboticsWorld(canvas, { onPhotoClick, audio } = {}) {
   const rocketTan = new THREE.Vector3();
   const rocketQuat = new THREE.Quaternion();
   const identityQuat = new THREE.Quaternion();
-  let currentFov = 44;
+  let currentFov = getBaseFov();
   let currentRoll = 0;
   let lastArrivalIdx = 0;
 
@@ -1022,13 +1069,11 @@ export function createRoboticsWorld(canvas, { onPhotoClick, audio } = {}) {
     const idxB = idxA + 1;
     const frac = sp - idxA; // 0..1 within leg idxA -> idxB
 
-    // For Hero (idxA === 0), liftoff starts early at frac = 0.14.
-    // For Portfolio Planets (idxA >= 1), city viewing occupies frac = 0.00..0.38,
-    // and Rocket Liftoff -> Interplanetary Flight -> Descent into Planet idxB's City occupies 0.38..1.00!
     const dwellEnd = idxA === 0 ? 0.14 : 0.38;
     const isLastSettled = sp >= stations.length - 1 - 0.001;
+    const baseFov = getBaseFov();
 
-    let targetFov = 44;
+    let targetFov = baseFov;
     let targetRoll = 0;
     let audioFlamePower = 0;
     let audioWarpIntensity = 0;
@@ -1048,10 +1093,12 @@ export function createRoboticsWorld(canvas, { onPhotoClick, audio } = {}) {
     if (isLastSettled) {
       // --- SETTLED ON FINAL PLANET OMEGA (CONTACT CITY) ---
       const last = stations.length - 1;
-      targetCam.copy(stations[last].cam);
-      targetLook.copy(stations[last].look);
-      targetCam.x += state.pointerX * 0.55;
-      targetCam.y -= state.pointerY * 0.32;
+      targetCam.copy(getStationCam(stations[last]));
+      targetLook.copy(getStationLook(stations[last]));
+      if (!isPortrait()) {
+        targetCam.x += state.pointerX * 0.55;
+        targetCam.y -= state.pointerY * 0.32;
+      }
 
       rocket.position.copy(padPositions[last]);
       rocket.quaternion.identity();
@@ -1064,10 +1111,12 @@ export function createRoboticsWorld(canvas, { onPhotoClick, audio } = {}) {
       scene.fog.color.setHex(stations[last].tint);
     } else if (frac <= dwellEnd) {
       // --- EXPLORING CURRENT CITY / HERO STAGE (Rocket Parked Ready on Launchpad!) ---
-      targetCam.copy(stations[idxA].cam);
-      targetLook.copy(stations[idxA].look);
-      targetCam.x += state.pointerX * 0.55;
-      targetCam.y -= state.pointerY * 0.32;
+      targetCam.copy(getStationCam(stations[idxA]));
+      targetLook.copy(getStationLook(stations[idxA]));
+      if (!isPortrait()) {
+        targetCam.x += state.pointerX * 0.55;
+        targetCam.y -= state.pointerY * 0.32;
+      }
 
       rocket.position.copy(padPositions[idxA]);
       rocket.quaternion.identity();
@@ -1133,7 +1182,7 @@ export function createRoboticsWorld(canvas, { onPhotoClick, audio } = {}) {
       // Hyperspace Warp Star-Streaks & FOV Surge during Interplanetary Cruise!
       const warpBell = Math.sin(Math.min(1, Math.max(0, (flyT - 0.14) / 0.72)) * Math.PI);
       streakMat.opacity = warpBell * (idxA === 0 ? 0.85 : 0.62);
-      targetFov = 44 + warpBell * (idxA === 0 ? 34 : 24);
+      targetFov = baseFov + warpBell * (idxA === 0 ? 28 : 20);
       audioWarpIntensity = warpBell;
 
       // Show Spiral Galaxy on the opening launch from Hero -> Planet 1!
@@ -1160,31 +1209,29 @@ export function createRoboticsWorld(canvas, { onPhotoClick, audio } = {}) {
         chaseCam.y += (Math.random() - 0.5) * rumble;
       }
 
-      const cityEntryCam = planetWorlds[idxB - 1].entryWorld.clone().add(new THREE.Vector3(0, 1.5, 6.0));
-      const cityEntryLook = stations[idxB].look.clone();
+      const cityEntryCam = planetWorlds[idxB - 1].entryWorld.clone().add(new THREE.Vector3(0, 1.5, isPortrait() ? 9.0 : 6.0));
+      const cityEntryLook = getStationLook(stations[idxB]).clone();
 
       if (flyT < 0.24) {
         const t = flyT / 0.24;
         const ease = t * t * (3 - 2 * t);
-        targetCam.lerpVectors(stations[idxA].cam, chaseCam, ease);
-        targetLook.lerpVectors(stations[idxA].look, chaseLook, ease);
+        targetCam.lerpVectors(getStationCam(stations[idxA]), chaseCam, ease);
+        targetLook.lerpVectors(getStationLook(stations[idxA]), chaseLook, ease);
       } else if (flyT < 0.68) {
         targetCam.copy(chaseCam);
         targetLook.copy(chaseLook);
         const dirX = Math.sign(stations[idxB].pos.x - stations[idxA].pos.x);
         targetRoll = -dirX * warpBell * 0.1;
       } else if (flyT < 0.86) {
-        // Swoop down through the Planet's Atmospheric Entry Gate toward the City!
         const t = (flyT - 0.68) / 0.18;
         const ease = t * t * (3 - 2 * t);
         targetCam.lerpVectors(chaseCam, cityEntryCam, ease);
         targetLook.lerpVectors(chaseLook, cityEntryLook, ease);
       } else {
-        // Glide down between the futuristic skyscrapers into the Portfolio City Plaza!
         const t = (flyT - 0.86) / 0.14;
         const ease = t * t * (3 - 2 * t);
-        targetCam.lerpVectors(cityEntryCam, stations[idxB].cam, ease);
-        targetLook.lerpVectors(cityEntryLook, stations[idxB].look, ease);
+        targetCam.lerpVectors(cityEntryCam, getStationCam(stations[idxB]), ease);
+        targetLook.lerpVectors(cityEntryLook, getStationLook(stations[idxB]), ease);
       }
 
       cA.setHex(stations[idxA].tint);
