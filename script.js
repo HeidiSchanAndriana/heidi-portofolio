@@ -6,18 +6,30 @@ import { createSpaceAudio } from './audio.js';
 
   const audio = createSpaceAudio();
 
-  // Unlock Web Audio cleanly on first user gesture (pointer, wheel, or key)
-  const unlockOnce = () => {
-    audio.unlock();
-    window.removeEventListener('pointerdown', unlockOnce);
-    window.removeEventListener('wheel', unlockOnce);
-    window.removeEventListener('keydown', unlockOnce);
-  };
-  window.addEventListener('pointerdown', unlockOnce, { passive: true });
-  window.addEventListener('wheel', unlockOnce, { passive: true });
-  window.addEventListener('keydown', unlockOnce, { passive: true });
+  // Reliably unlock Web Audio on valid user activation gestures (NEVER burn the listener on 'wheel'!)
+  const gestureEvents = ['pointerdown', 'touchstart', 'click', 'keydown'];
+  function tryUnlockAudio() {
+    if (audio.isRunning()) {
+      gestureEvents.forEach((ev) => window.removeEventListener(ev, tryUnlockAudio, true));
+      return;
+    }
+    audio.unlock().then((ok) => {
+      if (ok) {
+        gestureEvents.forEach((ev) => window.removeEventListener(ev, tryUnlockAudio, true));
+        if (!audio.isMuted()) audio.playSystemOnline();
+      }
+    });
+  }
+  gestureEvents.forEach((ev) => window.addEventListener(ev, tryUnlockAudio, { capture: true, passive: true }));
 
-  // SFX Toggle Button in Header
+  // Attempt silent unlock on load too (succeeds automatically if browser allows autoplay)
+  if (!audio.isMuted()) {
+    audio.unlock().then((ok) => {
+      if (ok) gestureEvents.forEach((ev) => window.removeEventListener(ev, tryUnlockAudio, true));
+    });
+  }
+
+  // Audio Toggle Button in Header
   const sfxToggle = document.getElementById('sfxToggle');
   const sfxLabel = document.getElementById('sfxLabel');
   function syncSfxUi() {
@@ -27,7 +39,8 @@ import { createSpaceAudio } from './audio.js';
   }
   syncSfxUi();
   if (sfxToggle) {
-    sfxToggle.addEventListener('click', () => {
+    sfxToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
       audio.toggleMute();
       syncSfxUi();
     });

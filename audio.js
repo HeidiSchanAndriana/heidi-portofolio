@@ -16,8 +16,9 @@ export function createSpaceAudio() {
   if (!AudioCtx) {
     return {
       isMuted: () => true,
+      isRunning: () => false,
       toggleMute: () => true,
-      unlock: () => {},
+      unlock: () => Promise.resolve(false),
       playSystemOnline: () => {},
       playClick: () => {},
       playHover: () => {},
@@ -310,26 +311,51 @@ export function createSpaceAudio() {
     warpGain.connect(masterGain);
     warpOsc.start();
 
-    startMusicSequencer();
+    // Note: Do NOT start the sequencer until AudioContext is confirmed 'running'!
+  }
+
+  function ensureRunningSequencer() {
+    if (ctx && ctx.state === 'running') {
+      unlocked = true;
+      if (!musicTimer) {
+        stepIndex = 0; // Start cleanly on chord 0 immediately!
+        startMusicSequencer();
+      }
+      return true;
+    }
+    return false;
   }
 
   function unlock() {
     if (!ctx) initGraph();
-    if (ctx && ctx.state === 'suspended') {
-      ctx.resume().then(() => startMusicSequencer()).catch(() => {});
+    if (!ctx) return Promise.resolve(false);
+
+    if (ctx.state === 'running') {
+      ensureRunningSequencer();
+      return Promise.resolve(true);
     }
-    unlocked = true;
+
+    return ctx.resume()
+      .then(() => ensureRunningSequencer())
+      .catch(() => false);
   }
 
   function setMuted(nextMuted) {
     muted = nextMuted;
     localStorage.setItem('heidi_sfx', muted ? 'off' : 'on');
     if (masterGain && ctx) {
-      masterGain.gain.setTargetAtTime(muted ? 0 : 0.78, ctx.currentTime, 0.1);
+      masterGain.gain.setTargetAtTime(muted ? 0 : 0.78, ctx.currentTime, 0.08);
     }
   }
 
   function toggleMute() {
+    // If UI shows AUDIO ON but browser was still blocking autoplay, first click unlocks & plays immediately!
+    if (!muted && (!ctx || ctx.state !== 'running')) {
+      unlock().then((ok) => {
+        if (ok) playSystemOnline();
+      });
+      return muted;
+    }
     unlock();
     setMuted(!muted);
     if (!muted) playClick();
@@ -487,6 +513,7 @@ export function createSpaceAudio() {
 
   return {
     isMuted: () => muted,
+    isRunning: () => Boolean(ctx && ctx.state === 'running'),
     toggleMute,
     unlock,
     playSystemOnline,
