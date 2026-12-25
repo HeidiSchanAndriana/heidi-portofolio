@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://heidi-portofolio.vercel.app/sitemap.xml
