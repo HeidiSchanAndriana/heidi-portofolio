@@ -409,7 +409,7 @@ export function createRoboticsWorld(canvas, { onPhotoClick, audio } = {}) {
   }
 
   // =========================================================================
-  // 8 STATIONS (Desktop side-by-side + Mobile Portrait top-3D / bottom-text!)
+  // 8 STATIONS (Gentle Flowing Interplanetary Alignment — Zero Violent Zig-Zag!)
   // =========================================================================
   const stations = [
     // 0: Hero Robotics Base
@@ -421,51 +421,51 @@ export function createRoboticsWorld(canvas, { onPhotoClick, audio } = {}) {
     },
     // 1: Planet Aero-Prime (SAFMC 2025)
     {
-      pos: new THREE.Vector3(-14, 0, -96),
-      cam: new THREE.Vector3(-10.2, 1.55, -83.4), look: new THREE.Vector3(-12.2, 0.45, -96),
-      mCam: new THREE.Vector3(-15.0, 2.1, -82.0), mLook: new THREE.Vector3(-15.1, -1.65, -96),
+      pos: new THREE.Vector3(-4, 0, -78),
+      cam: new THREE.Vector3(-0.2, 1.55, -65.4), look: new THREE.Vector3(-2.2, 0.45, -78),
+      mCam: new THREE.Vector3(-5.0, 2.1, -64.0), mLook: new THREE.Vector3(-5.1, -1.65, -78),
       tint: 0x040a15
     },
     // 2: Planet Stratos-IX (KRTI 2024)
     {
-      pos: new THREE.Vector3(24, 4, -166),
-      cam: new THREE.Vector3(20.6, 5.65, -153.4), look: new THREE.Vector3(23.2, 4.45, -166),
-      mCam: new THREE.Vector3(25.1, 6.1, -151.6), mLook: new THREE.Vector3(25.1, 2.35, -166),
+      pos: new THREE.Vector3(5, 1, -148),
+      cam: new THREE.Vector3(1.6, 2.65, -135.4), look: new THREE.Vector3(4.2, 1.45, -148),
+      mCam: new THREE.Vector3(6.1, 3.1, -133.6), mLook: new THREE.Vector3(6.1, -0.65, -148),
       tint: 0x09080f
     },
     // 3: Planet Oceanus-100 (Deep Under ROV)
     {
-      pos: new THREE.Vector3(-22, -2, -236),
-      cam: new THREE.Vector3(-18.2, -0.35, -223.4), look: new THREE.Vector3(-20.2, -1.55, -236),
-      mCam: new THREE.Vector3(-23.0, 0.1, -222.2), mLook: new THREE.Vector3(-23.1, -3.7, -236),
+      pos: new THREE.Vector3(-5, 0, -218),
+      cam: new THREE.Vector3(-1.2, 1.65, -205.4), look: new THREE.Vector3(-3.2, 0.45, -218),
+      mCam: new THREE.Vector3(-6.0, 2.1, -204.2), mLook: new THREE.Vector3(-6.1, -1.7, -218),
       tint: 0x030c15
     },
     // 4: Planet Nexus-Core (Experience)
     {
-      pos: new THREE.Vector3(22, 5, -306),
-      cam: new THREE.Vector3(18.8, 6.7, -293.8), look: new THREE.Vector3(21.4, 5.5, -306),
-      mCam: new THREE.Vector3(23.1, 7.2, -292.2), mLook: new THREE.Vector3(23.1, 3.2, -306),
+      pos: new THREE.Vector3(5, 1, -288),
+      cam: new THREE.Vector3(1.8, 2.7, -275.8), look: new THREE.Vector3(4.4, 1.5, -288),
+      mCam: new THREE.Vector3(6.1, 3.2, -274.2), mLook: new THREE.Vector3(6.1, -0.8, -288),
       tint: 0x060814
     },
     // 5: Planet Aurelia (Awards)
     {
-      pos: new THREE.Vector3(-20, 1, -376),
-      cam: new THREE.Vector3(-16.0, 2.75, -363.0), look: new THREE.Vector3(-18.2, 1.55, -376),
-      mCam: new THREE.Vector3(-21.1, 3.1, -361.4), mLook: new THREE.Vector3(-21.1, -0.8, -376),
+      pos: new THREE.Vector3(-5, 0, -358),
+      cam: new THREE.Vector3(-1.0, 1.75, -345.0), look: new THREE.Vector3(-3.2, 0.55, -358),
+      mCam: new THREE.Vector3(-6.1, 2.1, -343.4), mLook: new THREE.Vector3(-6.1, -1.8, -358),
       tint: 0x0a090d
     },
     // 6: Planet Synth-Lab (Skills)
     {
-      pos: new THREE.Vector3(20, 4, -446),
-      cam: new THREE.Vector3(16.8, 5.7, -433.8), look: new THREE.Vector3(19.4, 4.5, -446),
-      mCam: new THREE.Vector3(21.1, 6.2, -432.2), mLook: new THREE.Vector3(21.1, 2.3, -446),
+      pos: new THREE.Vector3(5, 1, -428),
+      cam: new THREE.Vector3(1.8, 2.7, -415.8), look: new THREE.Vector3(4.4, 1.5, -428),
+      mCam: new THREE.Vector3(6.1, 3.2, -414.2), mLook: new THREE.Vector3(6.1, -0.7, -428),
       tint: 0x040b12
     },
     // 7: Planet Omega (Contact)
     {
-      pos: new THREE.Vector3(0, 2, -514),
-      cam: new THREE.Vector3(0, 3.85, -501.4), look: new THREE.Vector3(0, 2.75, -514),
-      mCam: new THREE.Vector3(0, 4.3, -499.0), mLook: new THREE.Vector3(0, 0.8, -514),
+      pos: new THREE.Vector3(0, 0, -496),
+      cam: new THREE.Vector3(0, 1.85, -483.4), look: new THREE.Vector3(0, 0.75, -496),
+      mCam: new THREE.Vector3(0, 2.3, -481.0), mLook: new THREE.Vector3(0, -1.2, -496),
       tint: 0x04060d
     }
   ];
@@ -826,7 +826,7 @@ export function createRoboticsWorld(canvas, { onPhotoClick, audio } = {}) {
   p7.group.add(halo1, halo2);
 
   // =========================================================================
-  // PRE-COMPUTED INTERPLANETARY ROCKET FLIGHT CURVES (Hero -> P1 -> P2 -> ... -> P7)
+  // PRE-COMPUTED REALISTIC GRAVITY-TURN ROCKET CURVES + SMOOTH CAMERA SPLINES
   // =========================================================================
   const padPositions = [heroPadPos, ...planetWorlds.map((p) => p.padWorld)];
   const flightCurves = [];
@@ -834,23 +834,52 @@ export function createRoboticsWorld(canvas, { onPhotoClick, audio } = {}) {
   for (let i = 0; i < stations.length - 1; i++) {
     const startPad = padPositions[i];
     const endPad = padPositions[i + 1];
-    const nextEntry = planetWorlds[i].entryWorld; // planetWorlds[0] is Station 1 (Planet 1)
 
-    const liftTop = startPad.clone().add(new THREE.Vector3(0, 12.5, -2.5));
-    const midSpace = startPad.clone().lerp(endPad, 0.5).add(new THREE.Vector3((i % 2 === 0 ? -1 : 1) * 5.0, 14.5, 0));
+    // Realistic SpaceX-style parabolic gravity-turn arc:
+    // vertical liftoff -> smooth orbital apogee -> powered vertical retro-descent onto next planet's launchpad
+    const liftClimb = startPad.clone().add(new THREE.Vector3(i === 0 ? 1.8 : 0, 7.2, -4.5));
+    const apogee = startPad.clone().lerp(endPad, 0.5).add(new THREE.Vector3(i === 0 ? 2.6 : 0, 8.8, 0));
+    const retroApproach = endPad.clone().add(new THREE.Vector3(0, 8.2, 5.5));
+    const finalHover = endPad.clone().add(new THREE.Vector3(0, 3.4, 0.6));
 
     flightCurves.push(
       new THREE.CatmullRomCurve3([
         startPad.clone(),
-        startPad.clone().add(new THREE.Vector3(0, 4.5, -0.4)),
-        liftTop,
-        midSpace,
-        nextEntry.clone(),
-        endPad.clone().add(new THREE.Vector3(0, 4.2, 1.0)),
+        startPad.clone().add(new THREE.Vector3(0, 3.2, -0.5)),
+        liftClimb,
+        apogee,
+        retroApproach,
+        finalHover,
         endPad.clone()
       ])
     );
   }
+
+  // Smooth single-spline cinematic camera tracking curve builder (desktop & portrait) — ZERO abrupt phase snaps!
+  function buildCamSplines(useMobile) {
+    const camList = [];
+    const lookList = [];
+    for (let i = 0; i < stations.length - 1; i++) {
+      const sA = stations[i];
+      const sB = stations[i + 1];
+      const cA0 = useMobile ? sA.mCam : sA.cam;
+      const cB0 = useMobile ? sB.mCam : sB.cam;
+      const lA0 = useMobile ? sA.mLook : sA.look;
+      const lB0 = useMobile ? sB.mLook : sB.look;
+
+      const midCam1 = cA0.clone().lerp(cB0, 0.30).add(new THREE.Vector3(0, 5.8, 2.5));
+      const midCam2 = cA0.clone().lerp(cB0, 0.72).add(new THREE.Vector3(0, 6.2, 4.0));
+      camList.push(new THREE.CatmullRomCurve3([cA0.clone(), midCam1, midCam2, cB0.clone()]));
+
+      const midLook1 = lA0.clone().lerp(lB0, 0.32).add(new THREE.Vector3(0, 5.0, 0));
+      const midLook2 = lA0.clone().lerp(lB0, 0.72).add(new THREE.Vector3(0, 3.5, 0));
+      lookList.push(new THREE.CatmullRomCurve3([lA0.clone(), midLook1, midLook2, lB0.clone()]));
+    }
+    return { camList, lookList };
+  }
+
+  const desktopSplines = buildCamSplines(false);
+  const mobileSplines = buildCamSplines(true);
 
   // =========================================================================
   // 3D AEROSPACE ROCKET + PLASMA EXHAUST + INTERPLANETARY WARP STREAKS + GALAXY
@@ -907,23 +936,21 @@ export function createRoboticsWorld(canvas, { onPhotoClick, audio } = {}) {
   const plumeMat = new THREE.PointsMaterial({ color: 0xffb347, size: 0.26, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
   scene.add(new THREE.Points(plumeGeo, plumeMat));
 
-  // Reusable Camera-Attached Hyperspace Warp Star-Streak Tunnel (works on EVERY interplanetary flight!)
+  // Subtle Space Cruise Star-Dust Streaks (delicate & realistic, never dizzying!)
   const warpTunnel = new THREE.Group();
-  const streakCount = 460;
+  const streakCount = 160;
   const streakPos = new Float32Array(streakCount * 6);
   const streakCol = new Float32Array(streakCount * 6);
-  const colMagenta = new THREE.Color(0x818cf8);
   for (let i = 0; i < streakCount; i++) {
     const a = Math.random() * Math.PI * 2;
-    const rad = 2.6 + Math.random() * 14.0;
+    const rad = 5.5 + Math.random() * 14.0;
     const sx = Math.cos(a) * rad;
     const sy = Math.sin(a) * rad;
-    const sz = -2 - Math.random() * 55;
-    const len = 3.5 + Math.random() * 7.5;
+    const sz = -4 - Math.random() * 52;
+    const len = 1.6 + Math.random() * 2.8;
     streakPos.set([sx, sy, sz, sx, sy, sz - len], i * 6);
-    const pick = Math.random();
-    const col = pick > 0.65 ? colCyan : pick > 0.35 ? colWhite : colMagenta;
-    streakCol.set([col.r, col.g, col.b, col.r * 0.2, col.g * 0.3, col.b * 0.5], i * 6);
+    const col = i % 3 === 0 ? colCyan : colWhite;
+    streakCol.set([col.r, col.g, col.b, col.r * 0.15, col.g * 0.2, col.b * 0.3], i * 6);
   }
   const streakGeo = new THREE.BufferGeometry();
   streakGeo.setAttribute('position', new THREE.BufferAttribute(streakPos, 3));
@@ -932,31 +959,6 @@ export function createRoboticsWorld(canvas, { onPhotoClick, audio } = {}) {
   warpTunnel.add(new THREE.LineSegments(streakGeo, streakMat));
   camera.add(warpTunnel);
   scene.add(camera);
-
-  // Swirling 3D Spiral Galaxy greeting you on the initial launch from Hero -> Planet 1
-  const galaxyGroup = new THREE.Group();
-  galaxyGroup.position.set(-10, 6.0, -54.0);
-  scene.add(galaxyGroup);
-  const gCount = 1200;
-  const gPos = new Float32Array(gCount * 3);
-  const gCol = new Float32Array(gCount * 3);
-  const colCore = new THREE.Color(0xfff7ed);
-  const colArm1 = new THREE.Color(0x38e8ff);
-  const colArm2 = new THREE.Color(0x6366f1);
-  for (let i = 0; i < gCount; i++) {
-    const radius = Math.pow(Math.random(), 0.72) * 17.0;
-    const arm = i % 3;
-    const angle = (arm / 3) * Math.PI * 2 + radius * 0.42 + (Math.random() - 0.5) * 0.55;
-    gPos.set([Math.cos(angle) * radius, Math.sin(angle) * radius, (Math.random() - 0.5) * (0.4 + radius * 0.08)], i * 3);
-    const c = colCore.clone().lerp(arm === 0 ? colArm1 : colArm2, Math.min(1, radius / 15));
-    gCol.set([c.r, c.g, c.b], i * 3);
-  }
-  const galaxyGeo = new THREE.BufferGeometry();
-  galaxyGeo.setAttribute('position', new THREE.BufferAttribute(gPos, 3));
-  galaxyGeo.setAttribute('color', new THREE.BufferAttribute(gCol, 3));
-  const galaxyMat = new THREE.PointsMaterial({ size: 0.24, vertexColors: true, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
-  const spiralGalaxy = new THREE.Points(galaxyGeo, galaxyMat);
-  galaxyGroup.add(spiralGalaxy);
 
   // =========================================================================
   // INTERACTIVE CONTROLS (Hero Drone Pilot + Portfolio 3D Cutout Drag-to-Rotate)
@@ -1106,7 +1108,6 @@ export function createRoboticsWorld(canvas, { onPhotoClick, audio } = {}) {
       rocketEngineLight.intensity = 0;
       plumeMat.opacity = 0;
       streakMat.opacity = 0;
-      galaxyMat.opacity = 0;
       scene.background.setHex(stations[last].tint);
       scene.fog.color.setHex(stations[last].tint);
     } else if (frac <= dwellEnd) {
@@ -1124,7 +1125,6 @@ export function createRoboticsWorld(canvas, { onPhotoClick, audio } = {}) {
       rocketEngineLight.intensity = 0;
       plumeMat.opacity = 0;
       streakMat.opacity = 0;
-      galaxyMat.opacity = 0;
 
       scene.background.setHex(stations[idxA].tint);
       scene.fog.color.setHex(stations[idxA].tint);
@@ -1134,105 +1134,74 @@ export function createRoboticsWorld(canvas, { onPhotoClick, audio } = {}) {
         if (audio) audio.playGateWhoosh();
       }
     } else {
-      // --- INTERPLANETARY ROCKET FLIGHT: LIFTOFF -> SPACE CRUISE -> DESCEND INTO NEXT PLANET'S CITY! ---
-      const flyT = (frac - dwellEnd) / (1 - dwellEnd); // 0..1
+      // --- REALISTIC & SILKY-SMOOTH ROCKET FLIGHT (Gravity Turn -> Orbital Glide -> Retro-Landing!) ---
+      const rawFlyT = (frac - dwellEnd) / (1 - dwellEnd); // 0..1
+      // S-curve ease-in-out on flight progress so takeoff and touchdown decelerate naturally like real spacecraft!
+      const flyT = rawFlyT * rawFlyT * (3 - 2 * rawFlyT);
       const curve = flightCurves[idxA];
 
       curve.getPoint(flyT, rocketPos);
       curve.getTangent(flyT, rocketTan).normalize();
       rocket.position.copy(rocketPos);
 
-      // Upright on liftoff/touchdown, aligned with velocity vector during space cruise!
+      // Realistic SpaceX rocket attitude:
+      // Upright on liftoff (0..0.14), aligned smoothly along trajectory during ascent/cruise,
+      // then smoothly pitches upright again (0.72..1.0) for a realistic powered vertical landing burn!
       rocketQuat.setFromUnitVectors(upAxis, rocketTan);
-      if (flyT < 0.08) {
-        rocket.quaternion.slerpQuaternions(identityQuat, rocketQuat, flyT / 0.08);
-      } else if (flyT > 0.88) {
-        const landT = (flyT - 0.88) / 0.12;
-        rocket.quaternion.slerpQuaternions(rocketQuat, identityQuat, landT);
+      if (flyT < 0.14) {
+        const k = flyT / 0.14;
+        rocket.quaternion.slerpQuaternions(identityQuat, rocketQuat, k * k * (3 - 2 * k));
+      } else if (flyT > 0.72) {
+        const k = (flyT - 0.72) / 0.28;
+        rocket.quaternion.slerpQuaternions(rocketQuat, identityQuat, k * k * (3 - 2 * k));
       } else {
         rocket.quaternion.copy(rocketQuat);
       }
 
-      // Blazing Plasma Exhaust Plume + Retro-Landing Burn
-      const flamePower = flyT < 0.88 ? Math.sin(Math.min(1, flyT / 0.12) * (Math.PI / 2)) : (1 - flyT) / 0.12;
-      const flicker = 0.88 + Math.sin(elapsed * 48) * 0.14;
+      // Realistic Rocket Thrust Curve:
+      // Strong ascent burn (0..0.45), gentler orbital cruise (0.45..0.72), retro-landing burn (0.72..0.96)
+      const ascentBurn = flyT < 0.10 ? flyT / 0.10 : flyT < 0.50 ? 1.0 : 0.45;
+      const landingBurn = flyT > 0.72 ? (flyT < 0.94 ? 0.75 : (1.0 - flyT) / 0.06 * 0.75) : 0;
+      const flamePower = Math.max(0, Math.min(1, Math.max(ascentBurn * (flyT > 0.72 ? 0.3 : 1), landingBurn)));
+      const flicker = 0.92 + Math.sin(elapsed * 38) * 0.08;
+
       flameGroup.scale.set(
-        flamePower * (0.9 + Math.sin(elapsed * 32) * 0.1),
-        flamePower * (1.0 + Math.sin(flyT * Math.PI) * 0.85) * flicker,
-        flamePower * (0.9 + Math.cos(elapsed * 36) * 0.1)
+        flamePower * 0.85,
+        flamePower * (0.95 + flamePower * 0.45) * flicker,
+        flamePower * 0.85
       );
-      rocketEngineLight.position.copy(rocketPos).addScaledVector(rocketTan, -1.2);
-      rocketEngineLight.intensity = flamePower * 8.5;
+      rocketEngineLight.position.copy(rocketPos).addScaledVector(rocketTan, -1.0);
+      rocketEngineLight.intensity = flamePower * 7.2;
       audioFlamePower = flamePower;
 
-      // Exhaust Spark Trail Particles
-      plumeMat.opacity = flamePower * 0.85;
+      // Smooth Exhaust Plume Particles
+      plumeMat.opacity = flamePower * 0.75;
       const pAttr = plumeGeo.attributes.position;
       for (let i = 0; i < plumeCount; i++) {
-        plumeLife[i] += dt * 3.0;
+        plumeLife[i] += dt * 2.6;
         if (plumeLife[i] > 1) {
           plumeLife[i] -= 1;
-          pAttr.setXYZ(i, rocketPos.x - rocketTan.x * 0.35 + (Math.random() - 0.5) * 0.35, rocketPos.y - rocketTan.y * 0.35 + (Math.random() - 0.5) * 0.35, rocketPos.z - rocketTan.z * 0.35 + (Math.random() - 0.5) * 0.35);
+          pAttr.setXYZ(i, rocketPos.x + (Math.random() - 0.5) * 0.28, rocketPos.y - 0.2 + (Math.random() - 0.5) * 0.28, rocketPos.z + (Math.random() - 0.5) * 0.28);
         } else {
-          pAttr.setXYZ(i, pAttr.getX(i) + (plumeVel[i].x - rocketTan.x * 6) * dt, pAttr.getY(i) + (plumeVel[i].y * 0.4 - rocketTan.y * 6) * dt, pAttr.getZ(i) + (plumeVel[i].z - rocketTan.z * 6) * dt);
+          pAttr.setXYZ(i, pAttr.getX(i) + (plumeVel[i].x - rocketTan.x * 4.5) * dt, pAttr.getY(i) + (plumeVel[i].y * 0.4 - rocketTan.y * 4.5) * dt, pAttr.getZ(i) + (plumeVel[i].z - rocketTan.z * 4.5) * dt);
         }
       }
       pAttr.needsUpdate = true;
 
-      // Hyperspace Warp Star-Streaks & FOV Surge during Interplanetary Cruise!
-      const warpBell = Math.sin(Math.min(1, Math.max(0, (flyT - 0.14) / 0.72)) * Math.PI);
-      streakMat.opacity = warpBell * (idxA === 0 ? 0.85 : 0.62);
-      targetFov = baseFov + warpBell * (idxA === 0 ? 28 : 20);
-      audioWarpIntensity = warpBell;
+      // Gentle Realistic Star-Drift & Subtle +5 deg FOV Breath (ZERO dizzying warp/shake/roll!)
+      const cruiseBell = Math.sin(flyT * Math.PI);
+      streakMat.opacity = cruiseBell * 0.34;
+      targetFov = baseFov + cruiseBell * 5.5;
+      audioWarpIntensity = cruiseBell * 0.55;
 
-      // Show Spiral Galaxy on the opening launch from Hero -> Planet 1!
-      if (idxA === 0) {
-        galaxyMat.opacity = warpBell * 0.9;
-        spiralGalaxy.rotation.z = elapsed * 0.45 + flyT * 2.5;
-        galaxyGroup.scale.setScalar(0.55 + flyT * 0.85);
-      } else {
-        galaxyMat.opacity = 0;
-      }
+      // Single Continuous Horizon-Level Cinematic Tracking Spline (butter-smooth, ZERO motion sickness!)
+      const splines = isPortrait() ? mobileSplines : desktopSplines;
+      splines.camList[idxA].getPoint(flyT, targetCam);
+      splines.lookList[idxA].getPoint(flyT, targetLook);
 
-      // 3-Stage Interplanetary Camera Choreography:
-      // Stage 1 (0.00..0.24): Pan from Planet A City to lock behind lifting Rocket (+ ignition rumble!)
-      // Stage 2 (0.24..0.72): Chase Rocket across Space as Planet B grows huge ahead (+ gimbal banking!)
-      // Stage 3 (0.72..1.00): Atmospheric Entry & Descent right into Planet B's Futuristic City Skyline!
-      const chaseCam = rocketPos.clone()
-        .addScaledVector(rocketTan, -8.5)
-        .add(new THREE.Vector3(0.5, 2.2, 1.8));
-      const chaseLook = rocketPos.clone().addScaledVector(rocketTan, 11.0);
-
-      if (flyT < 0.22) {
-        const rumble = (1 - flyT / 0.22) * 0.14;
-        chaseCam.x += (Math.random() - 0.5) * rumble;
-        chaseCam.y += (Math.random() - 0.5) * rumble;
-      }
-
-      const cityEntryCam = planetWorlds[idxB - 1].entryWorld.clone().add(new THREE.Vector3(0, 1.5, isPortrait() ? 9.0 : 6.0));
-      const cityEntryLook = getStationLook(stations[idxB]).clone();
-
-      if (flyT < 0.24) {
-        const t = flyT / 0.24;
-        const ease = t * t * (3 - 2 * t);
-        targetCam.lerpVectors(getStationCam(stations[idxA]), chaseCam, ease);
-        targetLook.lerpVectors(getStationLook(stations[idxA]), chaseLook, ease);
-      } else if (flyT < 0.68) {
-        targetCam.copy(chaseCam);
-        targetLook.copy(chaseLook);
-        const dirX = Math.sign(stations[idxB].pos.x - stations[idxA].pos.x);
-        targetRoll = -dirX * warpBell * 0.1;
-      } else if (flyT < 0.86) {
-        const t = (flyT - 0.68) / 0.18;
-        const ease = t * t * (3 - 2 * t);
-        targetCam.lerpVectors(chaseCam, cityEntryCam, ease);
-        targetLook.lerpVectors(chaseLook, cityEntryLook, ease);
-      } else {
-        const t = (flyT - 0.86) / 0.14;
-        const ease = t * t * (3 - 2 * t);
-        targetCam.lerpVectors(cityEntryCam, getStationCam(stations[idxB]), ease);
-        targetLook.lerpVectors(cityEntryLook, getStationLook(stations[idxB]), ease);
-      }
+      // Gently bias camera look toward the flying rocket (~35% blend mid-flight) so you watch it gracefully arc into the city!
+      const trackRocket = cruiseBell * 0.36;
+      targetLook.lerp(rocketPos, trackRocket);
 
       cA.setHex(stations[idxA].tint);
       cB.setHex(stations[idxB].tint);
@@ -1241,15 +1210,12 @@ export function createRoboticsWorld(canvas, { onPhotoClick, audio } = {}) {
       scene.fog.color.copy(tmpColor);
     }
 
-    // Smooth Camera, FOV & Roll Damping
-    const damp = 1 - Math.exp(-6.2 * dt);
+    // Ultra-silky Camera & FOV Damping (always horizon-level: ZERO dizzying roll!)
+    const damp = 1 - Math.exp(-4.6 * dt);
     currentCam.lerp(targetCam, damp);
     currentLook.lerp(targetLook, damp);
     camera.position.copy(currentCam);
     camera.lookAt(currentLook);
-
-    currentRoll += (targetRoll - currentRoll) * damp;
-    if (Math.abs(currentRoll) > 0.0005) camera.rotation.z += currentRoll;
 
     if (Math.abs(currentFov - targetFov) > 0.05) {
       currentFov += (targetFov - currentFov) * damp;
