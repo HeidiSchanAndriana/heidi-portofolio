@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en" data-gl="loading">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heidi Schan Andriana — Autonomous Robotics</title>
+  <meta name="description" content="Heidi Schan Andriana — Robotics & Autonomous Systems Engineer (ITB). UAV avionics, 100 m underwater ROV, and ROS 2 visual servoing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body class="is-loading">
+
+  <!-- Robotics Boot / Loading Sequence -->
+  <div class="boot-loader" id="bootLoader" aria-label="Initializing robotics systems">
+    <div class="boot-inner">
+      <div class="boot-ring" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <circle class="ring-track" cx="60" cy="60" r="52" />
+          <circle class="ring-arc" id="bootRingArc" cx="60" cy="60" r="52" />
+        </svg>
+        <span class="boot-pct font-mono" id="bootPct">00%</span>
+      </div>
+      <div class="boot-status font-mono" id="bootStatus">INITIALIZING AVIONICS KERNEL</div>
+      <div class="boot-sub font-mono">HEIDI SCHAN · AUTONOMOUS SYSTEMS</div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Deep-Space 3D Canvas -->
+  <div class="world" aria-hidden="true">
+    <canvas id="worldCanvas"></canvas>
+  </div>
+
+  <!-- Minimal Luxury Header -->
+  <header class="navbar" id="navbar">
+    <a href="#hero" class="brand">HEIDI SCHAN</a>
+
+    <div class="nav-actions">
+      <button class="sfx-toggle" id="sfxToggle" type="button" aria-label="Toggle music and sound effects">
+        <span class="sfx-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="font-mono" id="sfxLabel">AUDIO ON</span>
+      </button>
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">
+        <span class="lang-opt active" data-lang="en">EN</span>
+        <span class="lang-sep">/</span>
+        <span class="lang-opt" data-lang="id">ID</span>
+      </button>
+      <a class="nav-link" href="assets/docs/CV-2026-Heidi-Schan-Andriana.pdf" target="_blank" rel="noopener" data-i18n="nav.cv">Resume ↗</a>
+    </div>
+  </header>
+
+  <!-- Right Chapter Rail -->
+  <aside class="chapter-rail" aria-label="Page sections">
+    <a href="#hero" class="rail-item" data-station="0" data-active="true"><span class="rail-dot"></span><span class="rail-label font-mono">01</span></a>
+    <a href="#safmc" class="rail-item" data-station="1" data-active="false"><span class="rail-dot"></span><span class="rail-label font-mono">02</span></a>
+    <a href="#krti" class="rail-item" data-station="2" data-active="false"><span class="rail-dot"></span><span class="rail-label font-mono">03</span></a>
+    <a href="#rov" class="rail-item" data-station="3" data-active="false"><span class="rail-dot"></span><span class="rail-label font-mono">04</span></a>
+    <a href="#experience" class="rail-item" data-station="4" data-active="false"><span class="rail-dot"></span><span class="rail-label font-mono">05</span></a>
+    <a href="#awards" class="rail-item" data-station="5" data-active="false"><span class="rail-dot"></span><span class="rail-label font-mono">06</span></a>
+    <a href="#skills" class="rail-item" data-station="6" data-active="false"><span class="rail-dot"></span><span class="rail-label font-mono">07</span></a>
+    <a href="#contact" class="rail-item" data-station="7" data-active="false"><span class="rail-dot"></span><span class="rail-label font-mono">08</span></a>
+  </aside>
+
+  <!-- Hairline Progress -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Continuous 3D Scroll Journey -->
+  <main class="stops" id="stopsRoot">
+
+    <!-- 01: HERO (Pure Interactive Robotics Stage + 3D Rocket Launch Runway) -->
+    <section class="stop" id="hero" data-station="0" style="--len: 280;">
+      <div class="panel panel-hero-bottom" data-side="hero" data-on="true">
+        <div class="panel-inner hero-bottom-inner">
+          <div class="hero-left-meta">
+            <p class="eyebrow font-mono" data-i18n="hero.eyebrow">AUTONOMOUS ROBOTICS · ITB BANDUNG</p>
+            <p class="lead hero-tagline" data-i18n="hero.lead">
+              Machines that <em class="serif-accent">fly, dive,</em> &amp; see — engineered by <strong>Heidi Schan Andriana</strong>.
+            </p>
+          </div>
+
+          <div class="hero-right-controls">
+            <span class="pilot-hint font-mono" data-i18n="hero.pilotHint">DRAG OR WASD TO PILOT DRONE</span>
+            <a href="#safmc" class="link-primary" data-i18n="hero.cta">Enter portfolio ↓</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: PLANET 1 — SAFMC 2025 (Aero-Prime City) -->
+    <section class="stop" id="safmc" data-station="1" style="--len: 235;">
+      <div class="panel" data-side="right" data-on="false">
+        <div class="panel-inner">
+          <p class="eyebrow font-mono">01 · SINGAPORE · 2025</p>
+          <h2 class="station-title" data-i18n="safmc.title">
+            Gesture-guided <em class="serif-accent">swarm.</em>
+          </h2>
+          <p class="lead" data-i18n="safmc.lead">
+            Two semi-autonomous drones commanded through a custom wireless glove — beating top Asian universities in Singapore.
+          </p>
+
+          <div class="kpi-strip">
+            <div>
+              <strong>1st Place</strong>
+              <span>SAFMC Cat. D1</span>
+            </div>
+            <div>
+              <strong>Best Team</strong>
+              <span>International</span>
+            </div>
+            <div>
+              <strong>Finalist</strong>
+              <span>Cat. D2 Auto</span>
+            </div>
+          </div>
+
+          <div class="action-links">
+            <button type="button" class="link-primary lightbox-trigger" data-src="assets/images/safmc-glove-top.jpeg" data-caption="SAFMC 2025 Wearable Gesture-Control Glove — Top Module &amp; Wireless Telemetry" data-i18n="safmc.btnGlove">Inspect glove →</button>
+            <button type="button" class="link-muted lightbox-trigger" data-src="assets/images/safmc-drone-glove.jpeg" data-caption="Heidi Schan Andriana with gesture-controlled drone &amp; glove at SAFMC 2025 Singapore" data-i18n="safmc.btnEvent">Event photo →</button>
+            <a class="link-muted" href="assets/docs/Sertifikat-SAFMC-2025.pdf" target="_blank" rel="noopener" data-i18n="safmc.btnCert">Certificate ↗</a>
+          </div>
+          <p class="subtle-note font-mono" data-i18n="common.dragHint">Drag 3D object to rotate · Click to expand</p>
+        </div>
+      </div>
+      <div class="still">
+        <img src="assets/images/safmc-glove-top.jpeg" alt="SAFMC 2025 Wearable Glove" />
+      </div>
+    </section>
+
+    <!-- 03: PLANET 2 — KRTI 2024 VTOL (Stratos-IX City) -->
+    <section class="stop" id="krti" data-station="2" style="--len: 235;">
+      <div class="panel" data-side="left" data-on="false">
+        <div class="panel-inner">
+          <p class="eyebrow font-mono">02 · AKSANTARA ITB · 2024</p>
+          <h2 class="station-title" data-i18n="krti.title">
+            11 kg autonomous <em class="serif-accent">VTOL.</em>
+          </h2>
+          <p class="lead" data-i18n="krti.lead">
+            Led avionics hardware &amp; flight control from vertical liftoff to fixed-wing cruise at Indonesia's premier UAV competition.
+          </p>
+
+          <div class="kpi-strip">
+            <div>
+              <strong>2nd</strong>
+              <span data-i18n="krti.k1">National KRTI</span>
+            </div>
+            <div>
+              <strong>1st</strong>
+              <span data-i18n="krti.k2">Regional Level</span>
+            </div>
+            <div>
+              <strong>11 kg</strong>
+              <span>Full Autonomy</span>
+            </div>
+          </div>
+
+          <div class="action-links">
+            <button type="button" class="link-primary lightbox-trigger" data-src="assets/images/krti-vtol.jpeg" data-caption="Autonomous 11 kg VTOL UAV on the airfield during KRTI 2024" data-i18n="krti.btnPlane">Airfield photo →</button>
+            <button type="button" class="link-muted lightbox-trigger" data-src="assets/images/krti-juara2.jpeg" data-caption="KRTI 2024 Closing Ceremony — 2nd Winner National Level" data-i18n="krti.btnAward">Podium photo →</button>
+          </div>
+          <p class="subtle-note font-mono" data-i18n="common.dragHint">Drag 3D object to rotate · Click to expand</p>
+        </div>
+      </div>
+      <div class="still">
+        <img src="assets/images/krti-vtol.jpeg" alt="KRTI 2024 VTOL UAV" />
+      </div>
+    </section>
+
+    <!-- 04: PLANET 3 — DEEP UNDER ROV (Oceanus-100 Subsea City) -->
+    <section class="stop" id="rov" data-station="3" style="--len: 240;">
+      <div class="panel" data-side="right" data-on="false">
+        <div class="panel-inner">
+          <p class="eyebrow font-mono">03 · STEI × FITB ITB · 2025–2026</p>
+          <h2 class="station-title" data-i18n="rov.title">
+            Vision at <em class="serif-accent">100 meters.</em>
+          </h2>
+          <p class="lead" data-i18n="rov.lead">
+            Deep Under ROV — deployed ROS 2 Jazzy Image-Based Visual Servoing (IBVS) with ArduSub for precision underwater photogrammetry.
+          </p>
+
+          <label class="clean-switch">
+            <input type="checkbox" id="ibvsToggle" checked />
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+            <span class="switch-label font-mono" data-i18n="rov.ibvsToggle">IBVS target lock: engaged</span>
+          </label>
+
+          <div class="kpi-strip">
+            <div>
+              <strong>100 m</strong>
+              <span data-i18n="rov.k1">Max Depth</span>
+            </div>
+            <div>
+              <strong>ROS 2</strong>
+              <span>Jazzy + ArduSub</span>
+            </div>
+            <div>
+              <strong>IBVS</strong>
+              <span>Visual Control</span>
+            </div>
+          </div>
+
+          <div class="action-links">
+            <button type="button" class="link-primary lightbox-trigger" data-src="assets/images/rov-main.jpeg" data-caption="Deep Under ROV poolside testing with orange tether and watertight cylindrical enclosure" data-i18n="rov.btnPool">Poolside test →</button>
+            <button type="button" class="link-muted lightbox-trigger" data-src="assets/images/rov-pool.jpeg" data-caption="Deep Under ROV close-up — acrylic frame, orange pressure hull, and ducted thrusters" data-i18n="rov.btnClose">Chassis detail →</button>
+          </div>
+          <p class="subtle-note font-mono" data-i18n="common.dragHint">Drag 3D object to rotate · Click to expand</p>
+        </div>
+      </div>
+      <div class="still">
+        <img src="assets/images/rov-main.jpeg" alt="Deep Under ROV" />
+      </div>
+    </section>
+
+    <!-- 05: PLANET 4 — EXPERIENCE (Nexus-Core Citadel) -->
+    <section class="stop" id="experience" data-station="4" style="--len: 230;">
+      <div class="panel" data-side="left" data-on="false">
+        <div class="panel-inner">
+          <p class="eyebrow font-mono">04 · TRAJECTORY</p>
+          <h2 class="station-title" data-i18n="exp.title">
+            Field-tested <em class="serif-accent">leadership.</em>
+          </h2>
+
+          <div class="editorial-list">
+            <div class="list-row">
+              <div class="list-head">
+                <strong>Deep Under ROV</strong>
+                <span class="font-mono">2025 – 2026</span>
+              </div>
+              <p data-i18n="exp.rovRole">Researcher · ROS 2 &amp; ArduSub IBVS autonomy</p>
+            </div>
+
+            <div class="list-row">
+              <div class="list-head">
+                <strong>Aksantara ITB</strong>
+                <span class="font-mono">2024 – 2025</span>
+              </div>
+              <p data-i18n="exp.aksRole">Head of Avionics Control · Mentored 100+ engineers</p>
+            </div>
+
+            <div class="list-row">
+              <div class="list-head">
+                <strong>PT Kilang Pertamina Internasional</strong>
+                <span class="font-mono">2025</span>
+              </div>
+              <p data-i18n="exp.pertRole">Electrical &amp; Instrument Intern (RU IV) · Utilities PLC</p>
+            </div>
+
+            <div class="list-row">
+              <div class="list-head">
+                <strong>FORMAT ITB &amp; IEEE ITB</strong>
+                <span class="font-mono">2023 – 2025</span>
+              </div>
+              <p data-i18n="exp.orgRole">Head of Welfare · Head of Media · Project Staff</p>
+            </div>
+          </div>
+
+          <div class="action-links">
+            <a class="link-primary" href="assets/docs/Sertifikat-KP-Pertamina.pdf" target="_blank" rel="noopener" data-i18n="exp.btnPert">Pertamina certificate ↗</a>
+            <a class="link-muted" href="assets/docs/CV-2026-Heidi-Schan-Andriana.pdf" target="_blank" rel="noopener" data-i18n="exp.btnCv">Full resume ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06: PLANET 5 — AWARDS (Aurelia Triumph City) -->
+    <section class="stop" id="awards" data-station="5" style="--len: 230;">
+      <div class="panel" data-side="right" data-on="false">
+        <div class="panel-inner">
+          <p class="eyebrow font-mono">05 · HONORS</p>
+          <h2 class="station-title" data-i18n="awards.title">
+            Proven on the <em class="serif-accent">podium.</em>
+          </h2>
+
+          <div class="editorial-list">
+            <button type="button" class="list-row list-row-btn lightbox-trigger" data-src="assets/images/safmc-medal.jpeg" data-caption="SAFMC 2025 Gold Medal &amp; Best International Team Trophy — Singapore">
+              <div class="list-head">
+                <strong>SAFMC 2025 · 1st &amp; Best Int'l Team</strong>
+                <span class="font-mono">2025</span>
+              </div>
+              <p data-i18n="awards.a1">Singapore · Category D1 Winner &amp; D2 Finalist</p>
+            </button>
+
+            <button type="button" class="list-row list-row-btn lightbox-trigger" data-src="assets/images/makarapreneur-winner.jpeg" data-caption="Makarapreneur 2026 — 1st Winner International Business Plan Undergraduate Competition by HIPMI UI">
+              <div class="list-head">
+                <strong>Makarapreneur · 1st Winner</strong>
+                <span class="font-mono">2026</span>
+              </div>
+              <p data-i18n="awards.a2">International Business Plan · HIPMI UI</p>
+            </button>
+
+            <button type="button" class="list-row list-row-btn lightbox-trigger" data-src="assets/images/krti-juara2.jpeg" data-caption="KRTI 2024 — 2nd Winner National Level &amp; 1st Winner Regional Level">
+              <div class="list-head">
+                <strong>KRTI 2024 · 2nd National, 1st Regional</strong>
+                <span class="font-mono">2024</span>
+              </div>
+              <p data-i18n="awards.a3">Autonomous 11 kg VTOL · Tech Development</p>
+            </button>
+          </div>
+          <p class="subtle-note font-mono" data-i18n="awards.hint">Click any photo in 3D space or row above to expand</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07: PLANET 6 — SKILLS (Synth-Lab Foundry) -->
+    <section class="stop" id="skills" data-station="6" style="--len: 225;">
+      <div class="panel" data-side="left" data-on="false">
+        <div class="panel-inner">
+          <p class="eyebrow font-mono">06 · ARSENAL</p>
+          <h2 class="station-title" data-i18n="skills.title">
+            Hardware to <em class="serif-accent">autonomy.</em>
+          </h2>
+
+          <div class="editorial-list">
+            <div class="list-row">
+              <div class="list-label font-mono" data-i18n="skills.g1">Robotics &amp; Vision</div>
+              <p>ROS 2 · MAVROS · ArduSub · Gazebo · OpenCV · IBVS</p>
+            </div>
+            <div class="list-row">
+              <div class="list-label font-mono" data-i18n="skills.g2">Code &amp; Systems</div>
+              <p>Python · C / C++ · MATLAB · JavaScript · Flask · PostgreSQL</p>
+            </div>
+            <div class="list-row">
+              <div class="list-label font-mono" data-i18n="skills.g3">Hardware &amp; CAD</div>
+              <p>KiCad · EasyEDA · SolidWorks · PLC · Laser Sensing</p>
+            </div>
+          </div>
+
+          <p class="subtle-note" data-i18n="skills.extra">
+            + Automated Long Jump Olympiad officiating system (OpenCV + laser sensors, 2026).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08: CONTACT -->
+    <section class="stop" id="contact" data-station="7" style="--len: 140;">
+      <div class="panel" data-side="center" data-on="false">
+        <div class="panel-inner panel-contact">
+          <p class="eyebrow font-mono">07 · TRANSMISSION</p>
+          <h2 class="hero-display contact-display" data-i18n="contact.title">
+            Build the <em class="serif-accent">next</em> mission.
+          </h2>
+          <p class="lead" data-i18n="contact.desc">
+            Available for robotics engineering roles, UAV/ROV research, and collaborations starting 2026.
+          </p>
+
+          <div class="action-links action-links-center">
+            <a href="mailto:heidischanandriana@gmail.com" class="link-primary">heidischanandriana@gmail.com</a>
+            <button type="button" class="link-muted" id="copyEmailBtn" data-i18n="contact.copy">Copy email</button>
+            <a href="https://www.linkedin.com/in/heidischan/" target="_blank" rel="noopener" class="link-muted">LinkedIn ↗</a>
+          </div>
+
+          <p class="contact-footnote font-mono">
+            +62 813-1235-6731 · Bandung, Indonesia · © 2026 Heidi Schan Andriana
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Museum Fullscreen Lightbox -->
+  <div class="modal-overlay" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+    <button class="modal-close" id="lightboxClose" aria-label="Close preview">×</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast font-mono" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
